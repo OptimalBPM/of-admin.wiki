@@ -1,0 +1,46 @@
+**TYPESCRIPT**
+
+App is implemented using typescript `1.8.10`. We have to use [frankwallis/plugin-typescript@^4.0.5](https://github.com/frankwallis/plugin-typescript) in order to process typescript to javascript.
+
+Typescript allows type checking of variables by either using a class or interface. In order to differentiate between the two, all interfaces have prefix of capital `I`. e.g node management interface name `INodeManagement`
+
+We also use Typings for some of the npm packages we use. Namely
+
+ - angular
+ - angular-cookies
+ -  jquery
+
+We also make use of `index.ts` to aggregate exports for a given folder to a single point of access. This avoids long path references when accessing child exports.
+
+**ANGULAR**
+
+Currently using two versions of angular `1.5.7` and `2.0.0-rc.4`. The current angular router been used is `3.0.0-beta.2`. 
+
+We use systemjs to import our angular files into the app. we explicitly import angular 1.x first to avoid the error `angular is not defined` when app is been loaded. This is seen on [index.html](https://github.com/OptimalBPM/of-admin/blob/master/ui/index.html) `System.import('angular')`
+
+For angular 1.x code the `$scope` is only used for notifications and watch functions other variables are bound to the controller.  
+
+**Please note** we use the `controllerAs` syntax when defining components and directives. For directives/components we don't have a `link() function` instead we make use of `$onInit() function` that is placed on controller.
+
+Every component/directive is placed in its own folder. All component specific files are placed in this folder. Example structure of an about component
+
+ -  about.component.ts *contains logic for angular 2.x component*
+ - about.routes.ts *contains an array with a route object*
+ - about.view.html *contains dom html for the about component*
+ - index.ts *used to export routes in about.routes.ts*
+
+**JSPM**
+
+We are using jspm `^0.17.0-beta.13` beta version this is due to support of typescript and plugin-typescript to ensure proper module resolution when compiling typescript on the fly. 
+
+For angular 2.x packages we have to override package.json with by providing the location of typings otherwise they will never be found.  e.g
+```javascript
+      "npm:@angular/core@2.0.0-rc.4": {
+        "main": "bundles/core.umd.js",
+        "meta": {
+          "bundles/core.umd.js": {
+            "typings": "core/index.d.ts"
+          }
+        }
+      }
+```
