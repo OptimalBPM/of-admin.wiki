@@ -1,6 +1,3 @@
-Hooks
-=================================
-
 Responsible for initialization of the app and its plugins. Hooks consist of functions and arrays of exported functionality that define what a plugin provides or adds to the app UI. This functions and arrays are accessed by key name that are specific for the app. Namely:
 
 `Arrays`
