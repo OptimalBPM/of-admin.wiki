@@ -11,7 +11,7 @@ Please note that some other UI plugins e.g [Optimal BPM](https://github.com/Opti
 We make use of the [`@angular/upgrade`](https://angular.io/docs/ts/latest/guide/upgrade.html)-package to seamlessly run both versions of angular together. 
 We use the constant `upgradeAdapter` as a single instance of upgrade adapter across the entire app.
 
-The variable can be imported by using 
+The variable can be imported by using: 
 ```javascript 
 import { upgradeAdapter } from "/admin/upgrade.adapter";
 ```
@@ -33,7 +33,7 @@ upgradeAdapter.bootstrap(document.body, ['mainApp']);
 
 ### `angular1.module.ts`
 
-Our main angular component is written using angular2 so it needs to be downgraded and made part of mainApp module used to bootstrap application:
+Our main angular component is written using Angular 2, so it needs to be downgraded and made part of mainApp module used to bootstrap application:
 ```javascript
 app.directive('bpmApp', upgradeAdapter.downgradeNg2Component(AppComponent));
 ```
@@ -43,17 +43,17 @@ app.directive('bpmApp', upgradeAdapter.downgradeNg2Component(AppComponent));
 
 `main.ts` is our entry file for jspm which is responsible for importing angular and 3rd party libraries. Calls necessary functions to bootstrap the application and initialize angular 1.x module and dependencies.
 
-We use the function `InitAngular1()` which is responsible for creation of the module `mainApp`, adding the main component `bpmApp` and initializing angular 1.x side of the app by calling function `hook_initFramework`
+We use the function `InitAngular1()` which is responsible for creation of the module `mainApp`, adding the main component `bpmApp` and initializing the Angular 1.x side of the app by calling the `hook_initFramework`-function.
 
-##mainApp
+###mainApp
 `mainApp`is a normal angular 1.x *module*. Please note for we have to import the individual 3rd party plugins for all dependency modules that are going to be injected to our module. 
 
 We save the the module in variable named `app` which is used across the app to add angular structures to our module.
 
-##bpmApp
+###bpmApp
 `bpmApp`is the main component for our app, structured as an angular 2 component. Responsible for loading other app components and configuration for routes contained in our app.
 
-##hook_initFramework
+###hook_initFramework
 The hook_initFramework()-function is responsible for initialization of all Angular 1.x code within the of-admin plugin and other UI plugins. 
 
 It needs the main app as parameter in order to add all other angular structures to our main module. 
