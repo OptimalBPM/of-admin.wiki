@@ -16,7 +16,7 @@ The variable can be imported by using:
 import { upgradeAdapter } from "/admin/upgrade.adapter";
 ```
 
-Key uses of the upgrade adapter are:
+Key uses of the upgrade adapter are in:
 
 ### `main.ts`
 
