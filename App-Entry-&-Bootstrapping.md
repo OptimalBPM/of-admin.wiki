@@ -19,21 +19,25 @@ import { upgradeAdapter } from "/admin/upgrade.adapter";
 Key uses of the upgrade adapter are:
 
 ### `main.ts`
+
+upgradeAdapter.addProvider() changes the app's routing structure to prefix the useValue before our routes. Importance of this is because this is our main entry point and is loaded by the browser as a resource:
 ```javascript
 upgradeAdapter.addProvider({ provide: APP_BASE_HREF, useValue: '/admin/index.html'});
 ```
-This changes the app's routing structure to prefix the useValue before our routes. Importance of this is because this is our main entry point and is loaded by the browser as a resource.
 
+upgradeAdapter.bootstrap() bootstraps the application by injecting the module mainApp into the document.body of our index.html file. This loads angular structure asynchronously to form the module:
 ```javascript
 upgradeAdapter.bootstrap(document.body, ['mainApp']);
 ```
-Bootstrap the application by injecting the module mainApp into the document.body of our index.html file. This loads angular structure asynchronously to form the module.
+
 
 ### `angular1.module.ts`
+
+Our main angular component is written using angular2 so it needs to be downgraded and made part of mainApp module used to bootstrap application:
 ```javascript
 app.directive('bpmApp', upgradeAdapter.downgradeNg2Component(AppComponent));
 ```
-Our main angular component is written using angular2 so it needs to be downgraded and made part of mainApp module used to bootstrap application.
+
 
 #Initialization
 
