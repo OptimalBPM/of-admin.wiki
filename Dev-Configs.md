@@ -1,22 +1,23 @@
-**TYPESCRIPT**
+# Typescript
 
-App is implemented using typescript `1.8.10`. We have to use [frankwallis/plugin-typescript@^4.0.5](https://github.com/frankwallis/plugin-typescript) in order to process typescript to javascript.
+The application is implemented using typescript 1.8.10. 
+
+Because all elements in Typescript aren't yet properly initiated using a plain SystemJS import, we have to use [frankwallis/plugin-typescript@^4.0.5](https://github.com/frankwallis/plugin-typescript) in order to process Typescript to Javascript. 
 
 Typescript allows type checking of variables by either using a class or interface. In order to differentiate between the two, all interfaces have prefix of capital `I`. e.g node management interface name `INodeManagement`
 
-We also use Typings for some of the npm packages we use. Namely
+We also use DefinitivelyTyped for some of the npm packages we use: angular, angular-cookies and jquery.
 
- - angular
- - angular-cookies
- -  jquery
+In `index.ts` we aggregate exports for a given folder to a single point of access. 
+This avoids long path references when accessing child exports.
 
-We also make use of `index.ts` to aggregate exports for a given folder to a single point of access. This avoids long path references when accessing child exports.
+#Angular
 
-**ANGULAR**
+The application is currently using two versions of angular `1.5.7` and `2.0.0-rc.4`. The Angular router being used is `3.0.0-beta.2`. 
 
-Currently using two versions of angular `1.5.7` and `2.0.0-rc.4`. The current angular router been used is `3.0.0-beta.2`. 
+It uses systemjs to import the Angular files into the application. 
 
-We use systemjs to import our angular files into the app. we explicitly import angular 1.x first to avoid the error `angular is not defined` when app is been loaded. This is seen on [index.html](https://github.com/OptimalBPM/of-admin/blob/master/ui/index.html) `System.import('angular')`
+We explicitly import Angular 1.x first to avoid the `angular is not defined`-error when the application is being loaded. This can be seen in [index.html](https://github.com/OptimalBPM/of-admin/blob/master/ui/index.html), `System.import('angular')`
 
 For angular 1.x code the `$scope` is only used for notifications and watch functions other variables are bound to the controller.  
 
@@ -24,7 +25,7 @@ For angular 1.x code the `$scope` is only used for notifications and watch funct
 
 Every component/directive is placed in its own folder. All component specific files are placed in this folder. Example structure of an about component
 
- -  about.component.ts *contains logic for angular 2.x component*
+ - about.component.ts *contains logic for angular 2.x component*
  - about.routes.ts *contains an array with a route object*
  - about.view.html *contains dom html for the about component*
  - index.ts *used to export routes in about.routes.ts*
