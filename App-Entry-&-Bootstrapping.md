@@ -1,9 +1,15 @@
-Of-admin plugin is a hybrid angular app dependent on both versions of angular `1.x` and `2.x`.  Of-admin is the parent UI plugin and contains both versions of angular  and 3rd party dependencies for both versions installed via jspm. Please note that other UI plugins e.g [Optimalbpm](https://github.com/OptimalBPM/optimalbpm)  do not have dependencies and only use what is provided in this parent UI.
 
-**Upgrade Apdater**
+The of-admin plugin is a hybrid Angular using both Angular 1.x and 2.x. 
+But also, of-admin is extensible itself, it is the parent for all administrative interfaces of the plugins of the OF.
+
+It contains both versions of Angular and 3rd party dependencies for both versions installed via JSPM. 
+
+Please note that some other UI plugins e.g [Optimal BPM](https://github.com/OptimalBPM/optimalbpm) do not have their dependencies and only use what is loaded in this, the parent UI. If they want to add dependencies it has to be done manually right now, but it will be possible to add their own jspm_config files at a later point to make it possible to handle dependencies gracefully.
+
+# Upgrade adapter
 
 ---------------------------------------------------------------------------------------------------
-We make use of the package [`@angular/upgrade`](https://angular.io/docs/ts/latest/guide/upgrade.html) to seamlessly run both versions of angular together.  We use the constant `upgradeAdapter` as a single instance of upgrade adapter across the entire app.  The variable can be imported by using 
+We make use of the [`@angular/upgrade`](https://angular.io/docs/ts/latest/guide/upgrade.html)-package to seamlessly run both versions of angular together. We use the constant `upgradeAdapter` as a single instance of upgrade adapter across the entire app.  The variable can be imported by using 
 ```javascript 
 import { upgradeAdapter } from "/admin/upgrade.adapter";
 ```
