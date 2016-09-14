@@ -22,8 +22,8 @@ Key uses of the upgrade adapter are:
 ```javascript
 upgradeAdapter.addProvider({ provide: APP_BASE_HREF, useValue: '/admin/index.html'});
 ```
-
 This changes the app's routing structure to prefix the useValue before our routes. Importance of this is because this is our main entry point and is loaded by the browser as a resource.
+
 ```javascript
 upgradeAdapter.bootstrap(document.body, ['mainApp']);
 ```
