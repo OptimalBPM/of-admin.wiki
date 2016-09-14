@@ -41,18 +41,19 @@ app.directive('bpmApp', upgradeAdapter.downgradeNg2Component(AppComponent));
 
 #Initialization
 
-----------------------------------------------------------------------------------------------------
 `main.ts` is our entry file for jspm which is responsible for importing angular and 3rd party libraries. Calls necessary functions to bootstrap the application and initialize angular 1.x module and dependencies.
 
 We use the function `InitAngular1()` which is responsible for creation of the module `mainApp`, adding the main component `bpmApp` and initializing angular 1.x side of the app by calling function `hook_initFramework`
 
 ##mainApp
-Its a normal angular 1.x *module*. Please note for we have to import the individual 3rd party plugins for all dependency modules that are going to be injected to our module. 
+`mainApp`is a normal angular 1.x *module*. Please note for we have to import the individual 3rd party plugins for all dependency modules that are going to be injected to our module. 
 
 We save the the module in variable named `app` which is used across the app to add angular structures to our module.
 
 ##bpmApp
-Its the main component for our app, structured as an angular 2 component. Responsible for loading other app components and configuration for routes contained in our app.
+`bpmApp`is the main component for our app, structured as an angular 2 component. Responsible for loading other app components and configuration for routes contained in our app.
 
 ##hook_initFramework
-A function that is responsible for initialization of all angular 1.x code within of-admin plugin and other UI plugins. It needs the main app as parameter in order to add all other angular structures to our main module. 
+The hook_initFramework()-function is responsible for initialization of all Angular 1.x code within the of-admin plugin and other UI plugins. 
+
+It needs the main app as parameter in order to add all other angular structures to our main module. 
