@@ -8,7 +8,6 @@ Please note that some other UI plugins e.g [Optimal BPM](https://github.com/Opti
 
 # Upgrade adapter
 
----------------------------------------------------------------------------------------------------
 We make use of the [`@angular/upgrade`](https://angular.io/docs/ts/latest/guide/upgrade.html)-package to seamlessly run both versions of angular together. We use the constant `upgradeAdapter` as a single instance of upgrade adapter across the entire app.  The variable can be imported by using 
 ```javascript 
 import { upgradeAdapter } from "/admin/upgrade.adapter";
@@ -16,18 +15,22 @@ import { upgradeAdapter } from "/admin/upgrade.adapter";
 
 Key uses of the upgrade adapter are:
 
-> Found in `main.ts`. This changes the app's routing structure to prefix the useValue before our routes. Importance of this is because this is our main entry point and is loaded by the browser as a resource.
->```javascript
+### `main.ts`
+```javascript
 upgradeAdapter.addProvider({ provide: APP_BASE_HREF, useValue: '/admin/index.html'});
->```
->Found in `main.ts`. Boot strap the application by injecting the module mainApp into the document.body of our index.html file. This loads angular structure asynchronously to form the module.
-> ```javascript
+```
+
+This changes the app's routing structure to prefix the useValue before our routes. Importance of this is because this is our main entry point and is loaded by the browser as a resource.
+```javascript
 upgradeAdapter.bootstrap(document.body, ['mainApp']);
->```
->Found in `angular1.module.ts`. Our main angular component is written using angular2 so it needs to be downgraded and made part of mainApp module used to bootstrap application.
->```javascript
+```
+Bootstrap the application by injecting the module mainApp into the document.body of our index.html file. This loads angular structure asynchronously to form the module.
+
+### `angular1.module.ts`
+```javascript
 app.directive('bpmApp', upgradeAdapter.downgradeNg2Component(AppComponent));
->```
+```
+Our main angular component is written using angular2 so it needs to be downgraded and made part of mainApp module used to bootstrap application.
 
 #Initialization
 
