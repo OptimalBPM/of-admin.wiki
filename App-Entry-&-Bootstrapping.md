@@ -8,7 +8,10 @@ Please note that some other UI plugins e.g [Optimal BPM](https://github.com/Opti
 
 # Upgrade adapter
 
-We make use of the [`@angular/upgrade`](https://angular.io/docs/ts/latest/guide/upgrade.html)-package to seamlessly run both versions of angular together. We use the constant `upgradeAdapter` as a single instance of upgrade adapter across the entire app.  The variable can be imported by using 
+We make use of the [`@angular/upgrade`](https://angular.io/docs/ts/latest/guide/upgrade.html)-package to seamlessly run both versions of angular together. 
+We use the constant `upgradeAdapter` as a single instance of upgrade adapter across the entire app.
+
+The variable can be imported by using 
 ```javascript 
 import { upgradeAdapter } from "/admin/upgrade.adapter";
 ```
