@@ -18,17 +18,17 @@ The 3 arrays are used for angular 2.x  functionality while the single function f
     export const pluginMenus = [];
     export function initFramework(app:any) {}
 
-#pluginStructure
+**_pluginStructure_**
 
-An array of classes that define angular 2.x components, services and other functionalities to inject to main component `bpmApp`. This are classes that are not part of any other component or used to create a route within the plugin. Once included as an item in this array it will be made available in global scope of the app.  
+This is an array of classes that define the angular 2.x components, services and other functionalities to inject to main component `bpmApp`. They are classes that are not part of any other component or used to create a route within the plugin. Once included as an item in this array they will be made available in the global scope of the application.  
 
-An angular 2.x component for a `NavbarComponent` would be include in the global scope by:-
+An Angular 2.x component for a `NavbarComponent` would be included in the global scope by:
 
-- Import the component in the current file.
+- Importing the component in the current file.
 ```javascript
 import {NavbarComponent} from './path/to/navbar/component';
 ```
-- Include the class name in the pluginStructure array
+- Including the class name in the pluginStructure array
 ```javascript
 export const pluginStructure = [
 	NavbarComponent
