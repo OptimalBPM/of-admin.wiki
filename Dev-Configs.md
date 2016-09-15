@@ -34,7 +34,7 @@ Every component/directive is placed in its own folder. All component specific fi
 
 The application uses jspm `^0.17.0-beta.13` beta version, this is due to support of typescript and plugin-Typescript to ensure proper module resolution when compiling typescript on the fly. 
 
-For Angular 2.x packages, package.json has to be overrideen by providing the location of typings, otherwise they will not be found.  e.g
+For Angular 2.x packages, package.json has to be overridden by providing the location of typings, otherwise they will not be found.  e.g
 ```javascript
       "npm:@angular/core@2.0.0-rc.4": {
         "main": "bundles/core.umd.js",
