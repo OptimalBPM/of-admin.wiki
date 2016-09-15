@@ -11,12 +11,15 @@ These functions and arrays are accessed by key name that are specific for the ap
 ###Functions
  - initFramework
 
-The 3 arrays are used for angular 2.x  functionality while the single function for angular 1.x functionality.  **Please Note.** The current versions of Typescript and JSPM used do not allow for magic import and exports i.e variables that may exist or not exist. Hence, the need to explicitly declare any of the four exports in the `hook.ts file`  as shown below
+The 3 arrays are used for angular 2.x  functionality while the single function for angular 1.x functionality.
+  **Please Note.** The current versions of Typescript and JSPM used do not allow for magic import and exports i.e variables that may exist or not exist. Hence, the need to explicitly declare any of the four exports in the `hook.ts file`  as shown below
 
     export const pluginStructure = [];
     export const pluginRoutes = [];
     export const pluginMenus = [];
     export function initFramework(app:any) {}
+
+# Constants
 
 **_pluginStructure_**
 
