@@ -37,7 +37,9 @@ export const pluginStructure = [
 
 **_pluginRoutes_**
 
-An array containing objects that define angular 2.x router paths. The structure of an angular 2.x route contains the keys path and component. **Remember** to import r all component classes to be used in the paths. The example below shows  a single route object that would display the about page when a user visits url `/about`
+This is an array containing objects that define Angular 2.x router paths. The structure of an Angular 2.x route contains the keys' path and component. **Remember** to import all component classes to be used in the paths. 
+
+The example below shows a single route object that would display the about page when a user browses to `/about`:
 
 ```javascript
 export const pluginRoutes = [
@@ -51,7 +53,10 @@ export const pluginRoutes = [
 
 **_pluginMenus_**
 
-An array of objects that define menu items that are going to be displayed on the top Navbar. **Please note** arrangement of the menu items is not implemented and since angular upgrade adapter loads in async the arrangement changes with each deployment. A menu item is made up of display value, path the menu item points to and whether to be place on the left or right side. At the moment right side is reserved for menu items displayed when there is no logged in user ie. register & login
+This is an array of objects that define menu items that are going to be displayed on the top Navbar. 
+
+**Please note**, arrangement of the menu items is not yet implemented and since the angular upgrade adapter loads in async the arrangement changes with each deployment. A menu item is made up of a display value, path the menu item points to and whether to be placed on the left or right side. 
+At the moment the right side is reserved for menu items displayed when there is no logged in user ie. register & login
 
 Example shows two menu items 
 ```javascript
@@ -73,9 +78,10 @@ The main admin ui defines an angular 2.x Navbar component that simply loops thro
 
 **_initFramework_**
 
-A function that accepts an initialized version of angular 1.x with the main angular module. The initialized module is used to define components, directives, filters, config and run functions. Its responsible for bootstrapping the main angular components.
+This is a function that accepts an initialized version of Angular 1.x with the main Angular module. 
+The initialized module is used to define components, directives, filters, config and run functions. Its responsible for bootstrapping the main angular components.
 
-The example below defines two angular 1.x components. The classes are imported and passed as the second argument when creating a component.
+The example below defines two Angular 1.x components. The classes are imported and passed as the second argument when creating a component:
 
 ```javascript
 export function initFramework(app:any) {
