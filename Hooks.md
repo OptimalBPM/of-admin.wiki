@@ -56,7 +56,7 @@ export const pluginRoutes = [
 This is an array of objects that define menu items that are going to be displayed on the top Navbar. 
 
 **Please note**, arrangement of the menu items is not yet implemented and since the angular upgrade adapter loads in async the arrangement changes with each deployment. A menu item is made up of a display value, path the menu item points to and whether to be placed on the left or right side. 
-At the moment the right side is reserved for menu items displayed when there is no logged in user ie. register & login
+At the moment the right side is reserved for menu items displayed when there is no logged in user, ie. register & login.
 
 Example shows two menu items 
 ```javascript
