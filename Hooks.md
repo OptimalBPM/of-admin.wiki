@@ -19,9 +19,9 @@ The 3 arrays are used for angular 2.x  functionality while the single function f
     export const pluginMenus = [];
     export function initFramework(app:any) {}
 
-# Constants
 
-**_pluginStructure_**
+
+## pluginStructure
 
 This is an array of classes that define the angular 2.x components, services and other functionalities to inject to main component `bpmApp`. They are classes that are not part of any other component or used to create a route within the plugin. Once included as an item in this array they will be made available in the global scope of the application.  
 
@@ -38,7 +38,7 @@ export const pluginStructure = [
 ];
 ```
 
-**_pluginRoutes_**
+## pluginRoutes
 
 This is an array containing objects that define Angular 2.x router paths. The structure of an Angular 2.x route contains the keys' path and component. **Remember** to import all component classes to be used in the paths. 
 
@@ -54,7 +54,7 @@ export const pluginRoutes = [
 ```
 
 
-**_pluginMenus_**
+## pluginMenus
 
 This is an array of objects that define menu items that are going to be displayed on the top Navbar. 
 
@@ -79,7 +79,7 @@ export const pluginMenus = [
 
 The main admin ui defines an angular 2.x Navbar component that simply loops through the values in menus array.
 
-**_initFramework_**
+## initFramework
 
 This is a function that accepts an initialized version of Angular 1.x with the main Angular module. 
 The initialized module is used to define components, directives, filters, config and run functions. Its responsible for bootstrapping the main angular components.
