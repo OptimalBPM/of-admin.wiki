@@ -1,11 +1,14 @@
-Responsible for initialization of the app and its plugins. Hooks consist of functions and arrays of exported functionality that define what a plugin provides or adds to the app UI. This functions and arrays are accessed by key name that are specific for the app. Namely:
+The hooks are responsible for the initialization of the app and its plugins. 
+Hooks consist of functions and arrays of exported functionality. 
+They define what a plugin provides, or adds, to the app UI. 
+These functions and arrays are accessed by key name that are specific for the app, they are:
 
-`Arrays`
+###Arrays:
  - pluginStructure 
  - pluginMenus
  - pluginRoutes
 
-`Function`
+###Functions
  - initFramework
 
 The 3 arrays are used for angular 2.x  functionality while the single function for angular 1.x functionality.  **Please Note.** The current versions of Typescript and JSPM used do not allow for magic import and exports i.e variables that may exist or not exist. Hence, the need to explicitly declare any of the four exports in the `hook.ts file`  as shown below
@@ -15,7 +18,7 @@ The 3 arrays are used for angular 2.x  functionality while the single function f
     export const pluginMenus = [];
     export function initFramework(app:any) {}
 
-**_pluginStructure_**
+#pluginStructure
 
 An array of classes that define angular 2.x components, services and other functionalities to inject to main component `bpmApp`. This are classes that are not part of any other component or used to create a route within the plugin. Once included as an item in this array it will be made available in global scope of the app.  
 
