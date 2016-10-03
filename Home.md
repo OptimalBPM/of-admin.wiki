@@ -1,6 +1,6 @@
 **Welcome to the of-admin wiki!**
 
-OF admin is the administrative interface of the Optimal framework.
+OF Admin is the administrative interface of the Optimal framework.
 
 It:
 * is written in Typecript
