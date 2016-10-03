@@ -1,4 +1,4 @@
-Welcome to the of-admin wiki!
+**Welcome to the of-admin wiki!**
 
 OF admin is the administrative interface of the Optimal framework.
 
